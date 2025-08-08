@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure Adder</title>
+</head>
+<body>
+    <h2>Closure Adder Example</h2>
+    <input type="number" id="baseNumber" placeholder="Enter base number">
+    <button id="setAdderBtn">Set Adder</button>
+    <br><br>
+    <input type="number" id="addNumber" placeholder="Enter number to add">
+    <button id="calculateBtn">Calculate</button>
+    <p id="result"></p>
+
+    <script>
+        function createAdder(base) {
+            return function (num) {
+                return base + num;
+            };
+        }
+
+        let adder;
+        const result = document.getElementById("result");
+
+        document.getElementById("setAdderBtn").addEventListener("click", function () {
+            const base = parseFloat(document.getElementById("baseNumber").value);
+            adder = createAdder(base);
+        });
+
+        document.getElementById("calculateBtn").addEventListener("click", function () {
+            const num = parseFloat(document.getElementById("addNumber").value);
+            if (adder) {
+                result.textContent = adder(num);
+            }
+        });
+    </script>
+</body>
+</html>

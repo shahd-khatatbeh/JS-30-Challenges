@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Closure User Authentication</title>
+</head>
+<body>
+    <h2>User Authentication with Closure</h2>
+    <input type="password" id="setPassword" placeholder="Set Password" />
+    <button id="storePasswordBtn">Store Password</button>
+    <br><br>
+    <input type="password" id="inputPassword" placeholder="Enter Password to Check" />
+    <button id="checkPasswordBtn">Check Password</button>
+    <p id="authResult"></p>
+
+    <script>
+        function authenticate(password) {
+            return function (input) {
+                return input === password;
+            };
+        }
+
+        let checkPassword;
+        const authResult = document.getElementById("authResult");
+
+        document.getElementById("storePasswordBtn").addEventListener("click", function () {
+            const pass = document.getElementById("setPassword").value;
+            checkPassword = authenticate(pass);
+            authResult.textContent = "Password stored.";
+            document.getElementById("setPassword").value = "";
+        });
+
+        document.getElementById("checkPasswordBtn").addEventListener("click", function () {
+            const input = document.getElementById("inputPassword").value;
+            if (checkPassword) {
+                authResult.textContent = checkPassword(input) ? "Access granted" : "Access denied";
+            } else {
+                authResult.textContent = "No password stored yet.";
+            }
+            document.getElementById("inputPassword").value = "";
+        });
+    </script>
+</body>
+</html>

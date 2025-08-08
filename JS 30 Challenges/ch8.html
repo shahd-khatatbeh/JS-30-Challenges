@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Closure for Multiple Properties</title>
+</head>
+<body>
+    <h2>Person with Closure Properties</h2>
+    <input type="text" id="nameInput" placeholder="Name" />
+    <input type="number" id="ageInput" placeholder="Age" />
+    <button id="createPersonBtn">Create Person</button>
+    <br><br>
+    <input type="text" id="newNameInput" placeholder="New Name" />
+    <input type="number" id="newAgeInput" placeholder="New Age" />
+    <button id="updatePersonBtn">Update Person</button>
+    <p id="personInfo"></p>
+
+    <script>
+        function createPerson(name, age) {
+            let _name = name;
+            let _age = age;
+            return {
+                getName: function () {
+                    return _name;
+                },
+                getAge: function () {
+                    return _age;
+                },
+                setName: function (newName) {
+                    _name = newName;
+                },
+                setAge: function (newAge) {
+                    _age = newAge;
+                }
+            };
+        }
+
+        let person;
+        const personInfo = document.getElementById("personInfo");
+
+        document.getElementById("createPersonBtn").addEventListener("click", function () {
+            const name = document.getElementById("nameInput").value;
+            const age = parseInt(document.getElementById("ageInput").value);
+            person = createPerson(name, age);
+            personInfo.textContent = `Name: ${person.getName()}, Age: ${person.getAge()}`;
+            document.getElementById("nameInput").value = "";
+            document.getElementById("ageInput").value = "";
+        });
+
+        document.getElementById("updatePersonBtn").addEventListener("click", function () {
+            if (!person) {
+                personInfo.textContent = "Create a person first.";
+                return;
+            }
+            const newName = document.getElementById("newNameInput").value;
+            const newAge = parseInt(document.getElementById("newAgeInput").value);
+            if (newName) person.setName(newName);
+            if (!isNaN(newAge)) person.setAge(newAge);
+            personInfo.textContent = `Name: ${person.getName()}, Age: ${person.getAge()}`;
+            document.getElementById("newNameInput").value = "";
+            document.getElementById("newAgeInput").value = "";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure Storing Values</title>
+</head>
+<body>
+    <h2>Store Values with Closure</h2>
+    <input type="text" id="valueInput" placeholder="Enter value">
+    <button id="addValueBtn">Add Value</button>
+    <button id="showValuesBtn">Show Values</button>
+    <p id="valuesList"></p>
+
+    <script>
+        function createValueStorage() {
+            let values = [];
+            return {
+                addValue: function (val) {
+                    values.push(val);
+                },
+                getValues: function () {
+                    return values;
+                }
+            };
+        }
+
+        const storage = createValueStorage();
+        const valuesList = document.getElementById("valuesList");
+
+        document.getElementById("addValueBtn").addEventListener("click", function () {
+            const val = document.getElementById("valueInput").value;
+            storage.addValue(val);
+            document.getElementById("valueInput").value = "";
+        });
+
+        document.getElementById("showValuesBtn").addEventListener("click", function () {
+            valuesList.textContent = storage.getValues().join(", ");
+        });
+    </script>
+</body>
+</html>

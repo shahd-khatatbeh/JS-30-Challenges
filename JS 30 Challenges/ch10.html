@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Closure for Button Click Handler</title>
+</head>
+<body>
+    <h2>Button Click Counter with Closure</h2>
+    <button id="clickBtn">Click Me</button>
+    <p id="clickCount">Button clicked 0 times</p>
+
+    <script>
+        function buttonClickHandler() {
+            let count = 0;
+            return function () {
+                count++;
+                document.getElementById("clickCount").textContent = `Button clicked ${count} times`;
+            };
+        }
+
+        const handleClick = buttonClickHandler();
+
+        document.getElementById("clickBtn").addEventListener("click", handleClick);
+    </script>
+</body>
+</html>

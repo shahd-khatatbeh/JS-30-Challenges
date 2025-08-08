@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Closure with Private Variable</title>
+</head>
+<body>
+    <h2>Private Variable Example</h2>
+    <input type="text" id="nameInput" placeholder="Enter name">
+    <button id="setNameBtn">Set Name</button>
+    <button id="showNameBtn">Show Name</button>
+    <p id="displayName"></p>
+
+    <script>
+        function createPrivateName() {
+            let privateName = "";
+            return {
+                setName: function (newName) {
+                    privateName = newName;
+                },
+                getName: function () {
+                    return privateName;
+                }
+            };
+        }
+
+        const person = createPrivateName();
+        const displayName = document.getElementById("displayName");
+
+        document.getElementById("setNameBtn").addEventListener("click", function () {
+            const name = document.getElementById("nameInput").value;
+            person.setName(name);
+        });
+
+        document.getElementById("showNameBtn").addEventListener("click", function () {
+            displayName.textContent = person.getName();
+        });
+    </script>
+</body>
+</html>

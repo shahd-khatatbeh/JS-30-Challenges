@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Closure for Counting Function Calls</title>
+</head>
+<body>
+    <h2>Function Call Counter with Closure</h2>
+    <button id="callBtn">Call Function</button>
+    <p id="callCount">Function called 0 times</p>
+
+    <script>
+        function callCounter(fn) {
+            let count = 0;
+            return function(...args) {
+                count++;
+                document.getElementById("callCount").textContent = `Function called ${count} times`;
+                return fn(...args);
+            };
+        }
+
+        function exampleFunction() {
+            // This function can do anything; here it just returns a message.
+            return "Function executed";
+        }
+
+        const countedFunction = callCounter(exampleFunction);
+
+        document.getElementById("callBtn").addEventListener("click", function () {
+            countedFunction();
+        });
+    </script>
+</body>
+</html>

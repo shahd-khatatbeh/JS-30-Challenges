@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback with Closure</title>
+</head>
+<body>
+    <h2>Delayed Greeting Example</h2>
+    <input type="text" id="messageInput" placeholder="Enter message">
+    <input type="number" id="delayInput" placeholder="Enter delay in ms">
+    <button id="startBtn">Start</button>
+    <p id="output"></p>
+
+    <script>
+        function delayedGreeting(message, delay) {
+            return function () {
+                setTimeout(function () {
+                    document.getElementById("output").textContent = message;
+                }, delay);
+            };
+        }
+
+        document.getElementById("startBtn").addEventListener("click", function () {
+            const msg = document.getElementById("messageInput").value;
+            const delay = parseInt(document.getElementById("delayInput").value);
+            const greet = delayedGreeting(msg, delay);
+            greet();
+        });
+    </script>
+</body>
+</html>

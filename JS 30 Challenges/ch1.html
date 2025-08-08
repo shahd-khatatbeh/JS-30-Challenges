@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure Counter</title>
+</head>
+<body>
+    <h2>Closure Counter Example</h2>
+    <button id="incrementBtn">Increment Counter</button>
+    <p id="counterValue">0</p>
+
+    <script>
+        function createCounter() {
+            let count = 0;
+            return function () {
+                count++;
+                return count;
+            };
+        }
+
+        const counter = createCounter();
+        const counterValue = document.getElementById("counterValue");
+        document.getElementById("incrementBtn").addEventListener("click", function () {
+            counterValue.textContent = counter();
+        });
+    </script>
+</body>
+</html>
